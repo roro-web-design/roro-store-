@@ -4,10 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Roro Restaurant & Cafe</title>
-  <link href="https://googleapis.com" rel="stylesheet">
   <style>
     :root { --primary: #78350f; --accent: #d97706; --success: #16a34a; --blue: #2563eb; --bg: #fffbeb; }
-    * { box-sizing: border-box; font-family: 'Cairo', sans-serif; margin: 0; padding: 0; }
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; margin: 0; padding: 0; }
     body { background: var(--bg); color: #1c1917; padding-bottom: 50px; }
     header { background: linear-gradient(135deg, #451a03, var(--primary)); color: #fff; padding: 15px 20px; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 100; }
     .logo { font-size: 1.15rem; font-weight: 800; }
@@ -20,11 +19,11 @@
     .controls { max-width: 1000px; margin: 15px auto; padding: 0 15px; }
     .search-box { width: 100%; padding: 12px; border: 2px solid #fde68a; border-radius: 12px; margin-bottom: 12px; }
     .categories { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 8px; }
-    .cat-btn { padding: 8px 16px; border-radius: 20px; border: 1px solid #fcd34d; background: #fff; color: var(--primary); font-weight: 700; white-space: nowrap; }
+    .cat-btn { padding: 8px 16px; border-radius: 20px; border: 1px solid #fcd34d; background: #fff; color: var(--primary); font-weight: 700; white-space: nowrap; cursor: pointer; }
     .cat-btn.active { background: var(--primary); color: #fff; }
     .grid { max-width: 1000px; margin: 15px auto; padding: 0 15px; display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 16px; }
     .card { background: #fff; border-radius: 16px; overflow: hidden; border: 1px solid #fef3c7; box-shadow: 0 4px 10px rgba(0,0,0,0.05); }
-    .card img { width: 100%; height: 170px; object-fit: cover; }
+    .card img { width: 100%; height: 170px; object-fit: cover; background: #fef3c7; }
     .card-body { padding: 14px; }
     .card-cat { font-size: 0.75rem; color: var(--primary); background: #fef3c7; padding: 2px 10px; border-radius: 12px; font-weight: 700; }
     .card-title { font-size: 1.05rem; font-weight: 800; margin: 6px 0; }
@@ -32,7 +31,7 @@
     .size-select { width: 100%; padding: 7px; border-radius: 8px; border: 1px solid #fcd34d; background: #fffbeb; margin-bottom: 10px; }
     .price-row { display: flex; justify-content: space-between; align-items: center; }
     .price { font-size: 1.15rem; font-weight: 800; color: var(--success); }
-    .add-btn { padding: 8px 16px; background: var(--primary); color: #fff; border: none; border-radius: 8px; font-weight: 700; }
+    .add-btn { padding: 8px 16px; background: var(--primary); color: #fff; border: none; border-radius: 8px; font-weight: 700; cursor: pointer; }
     .modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.65); z-index: 200; align-items: center; justify-content: center; padding: 15px; }
     .modal.open { display: flex; }
     .modal-content { background: #fff; width: 100%; max-width: 480px; border-radius: 16px; padding: 18px; max-height: 88vh; overflow-y: auto; }
@@ -41,13 +40,13 @@
     .form-group label { display: block; font-size: 0.85rem; font-weight: 700; margin-bottom: 4px; }
     .form-group input, .form-group select { width: 100%; padding: 9px; border: 1px solid #cbd5e1; border-radius: 8px; }
     .payment-box { background: #eff6ff; border: 1px dashed #2563eb; padding: 10px; border-radius: 8px; margin-bottom: 10px; font-size: 0.85rem; color: #1e3a8a; display: none; font-weight: 700; }
-    .direct-btn { width: 100%; padding: 11px; background: var(--blue); color: #fff; border: none; border-radius: 10px; font-weight: 700; margin-top: 8px; }
-    .whatsapp-btn { width: 100%; padding: 11px; background: var(--success); color: #fff; border: none; border-radius: 10px; font-weight: 700; margin-top: 8px; }
+    .direct-btn { width: 100%; padding: 11px; background: var(--blue); color: #fff; border: none; border-radius: 10px; font-weight: 700; margin-top: 8px; cursor: pointer; }
+    .whatsapp-btn { width: 100%; padding: 11px; background: var(--success); color: #fff; border: none; border-radius: 10px; font-weight: 700; margin-top: 8px; cursor: pointer; }
     .tabs { display: flex; gap: 8px; margin-bottom: 12px; }
-    .tab-btn { flex: 1; padding: 8px; border: 1px solid #cbd5e1; background: #f8fafc; border-radius: 8px; font-weight: 700; }
+    .tab-btn { flex: 1; padding: 8px; border: 1px solid #cbd5e1; background: #f8fafc; border-radius: 8px; font-weight: 700; cursor: pointer; }
     .tab-btn.active { background: var(--primary); color: #fff; }
     .order-card, .admin-item { background: #f8fafc; border: 1px solid #e2e8f0; padding: 10px; border-radius: 8px; margin-top: 8px; font-size: 0.85rem; }
-    .del-btn { background: #ef4444; color: #fff; border: none; padding: 4px 8px; border-radius: 6px; }
+    .del-btn { background: #ef4444; color: #fff; border: none; padding: 4px 8px; border-radius: 6px; cursor: pointer; }
     #imgPreview { width: 100%; max-height: 140px; object-fit: cover; border-radius: 8px; margin-top: 6px; display: none; }
   </style>
 </head>
@@ -83,7 +82,7 @@
 <div class="grid" id="menuGrid"></div>
 
 <div class="modal" id="cartModal"><div class="modal-content">
-  <div class="modal-header"><h3>🛎️ طلباتك</h3><button onclick="closeModal('cartModal')">✕</button></div>
+  <div class="modal-header"><h3>🛎️ طلباتك</h3><button onclick="closeModal('cartModal')" style="border:none;background:none;font-size:1.3rem;">✕</button></div>
   <div id="cartItems"></div>
   <div class="form-group" style="margin-top:10px;"><label>طريقة الطلب</label>
     <select id="orderType" onchange="toggleOrder()"><option value="table">داخل المطعم (طاولة)</option><option value="delivery">دليفري (+25 ج.م)</option></select>
@@ -104,7 +103,7 @@
 </div></div>
 
 <div class="modal" id="adminModal"><div class="modal-content">
-  <div class="modal-header"><h3>🖥️ الكاشير والإدارة</h3><button onclick="closeModal('adminModal')">✕</button></div>
+  <div class="modal-header"><h3>🖥️ الكاشير والإدارة</h3><button onclick="closeModal('adminModal')" style="border:none;background:none;font-size:1.3rem;">✕</button></div>
   <div class="tabs">
     <button class="tab-btn active" id="tMenuBtn" onclick="setTab('menu')">🍔 إضافة للمنيو</button>
     <button class="tab-btn" id="tOrdBtn" onclick="setTab('ord')">🛎️ طلبات الكاشير</button>
@@ -116,7 +115,7 @@
       <select id="pCat"><option value="مشويات ووجبات">مشويات ووجبات</option><option value="بيتزا وكريب">بيتزا وكريب</option><option value="قهوة ومشروبات">قهوة ومشروبات</option><option value="حلويات ووافل">حلويات ووافل</option></select>
     </div>
     <div class="form-group"><label>السعر *</label><input type="number" id="pPrice"></div>
-    <div class="form-group"><label>صورة من المعرض 📱</label><input type="file" accept="image/*" onchange="upImg(event)"><img id="imgPreview"></div>
+    <div class="form-group"><label>صورة من المعرض 📱</label><input type="file" id="pFile" accept="image/*" onchange="upImg(event)"><img id="imgPreview"></div>
     <button class="add-btn" style="width:100%;" onclick="addProd()">+ إضافة للمنيو</button>
     <div id="adminList"></div>
   </div>
@@ -124,9 +123,13 @@
 </div></div>
 
 <script>
-  const WA_NUM = "201000000000", VF_NUM = "01000000000", INSTA = "roro.cafe@instapay", PASS = "1234";
+  const WA_NUM = "201000000000";
+  const VF_NUM = "01000000000";
+  const INSTA = "roro.cafe@instapay";
+  const PASS = "1234";
+
   const defMenu = [
     {id:1, name:"ميكس جريل مشويات", desc:"كباب وكفتة وشيش طاووق مع أرز وسلطات", cat:"مشويات ووجبات", price:260, img:"https://unsplash.com"},
-    {id:2, name:"بيف برجر دبل", desc:"قطعتين لحم مشوي مع جبنة شيدر وبطاطس", cat:"مشويات ووجبات", price:165, img:"https://unsplash.com"},
+
 
 
