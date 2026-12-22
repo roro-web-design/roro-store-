@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Roro Family Fashion | متجر ملابس العائلة</title>
+<style>
+  body { font-family: Tahoma, Arial, sans-serif; background: #f8fafc; margin: 0; padding-bottom: 50px; color: #1e293b; }
+  header { background: linear-gradient(135deg, #831843, #be185d); color: #fff; padding: 15px 18px; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 10; box-shadow: 0 3px 10px rgba(0,0,0,0.12); }
+  .btn-top { background: rgba(255,255,255,0.2); border: none; color: #fff; padding: 8px 12px; border-radius: 10px; font-size: 13px; font-weight: bold; cursor: pointer; margin-left: 5px; }
+  .hero { background: #fff; text-align: center; padding: 25px 15px; border-bottom: 1px solid #fbcfe8; }
+  .hero h1 { color: #831843; margin: 0 0 8px; font-size: 21px; }
+  .hero p { color: #64748b; font-size: 13px; margin: 0 0 10px; }
+  .tag { display: inline-block; background: #fce7f3; color: #831843; padding: 4px 12px; border-radius: 15px; font-size: 12px; font-weight: bold; margin: 3px; }
+  .box { max-width: 1000px; margin: 15px auto; padding: 0 15px; }
+  .search { width: 100%; padding: 12px; border: 2px solid #fbcfe8; border-radius: 12px; box-sizing: border-box; margin-bottom: 12px; font-size: 14px; }
+  .cats { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; }
+  .cat { padding: 8px 16px; border-radius: 20px; border: 1px solid #f9a8d4; background: #fff; color: #831843; font-weight: bold; cursor: pointer; white-space: nowrap; font-size: 13px; }
+  .cat.active { background: #831843; color: #fff; border-color: #831843; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px; max-width: 1000px; margin: auto; padding: 0 15px; }
+  .card { background: #fff; border-radius: 14px; overflow: hidden; border: 1px solid #e2e8f0; box-shadow: 0 3px 10px rgba(0,0,0,0.04); display: flex; flex-direction: column; justify-content: space-between; }
+  .card img { width: 100%; height: 210px; object-fit: cover; background: #fce7f3; display: block; }
+  .card-body { padding: 14px; }
+  .title { font-size: 16px; font-weight: bold; margin: 6px 0 4px; color: #0f172a; }
+  .desc { font-size: 12px; color: #64748b; margin-bottom: 10px; line-height: 1.4; }
+  .sel { width: 100%; padding: 7px; border-radius: 8px; border: 1px solid #cbd5e1; background: #f8fafc; margin-bottom: 10px; font-weight: bold; font-size: 12px; }
+  .row { display: flex; justify-content: space-between; align-items: center; }
+  .price { font-size: 18px; font-weight: bold; color: #16a34a; }
+  .btn { background: #831843; color: #fff; border: none; padding: 8px 15px; border-radius: 8px; font-weight: bold; cursor: pointer; font-size: 13px; }
+  .modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.65); z-index: 99; justify-content: center; align-items: center; padding: 15px; box-sizing: border-box; }
+  .modal-in { background: #fff; width: 100%; max-width: 440px; border-radius: 14px; padding: 18px; max-height: 88vh; overflow-y: auto; }
+  .inp { width: 100%; padding: 9px; border: 1px solid #cbd5e1; border-radius: 8px; margin: 4px 0 10px; box-sizing: border-box; font-size: 13px; }
+  .pay { background: #eff6ff; border: 1px dashed #2563eb; padding: 10px; border-radius: 8px; color: #1e3a8a; font-size: 12px; font-weight: bold; display: none; margin-bottom: 10px; }
+</style>
+</head>
+<body>
+
+<header>
+  <div style="font-weight:bold; font-size:17px;">🛍️ Roro Family Fashion</div>
+  <div>
+    <button class="btn-top" onclick="openAdmin()">⚙️ إضافة ملابس</button>
+    <button class="btn-top" onclick="openCart()">🛒 السلة (<span id="cnt">0</span>)</button>
+  </div>
+</header>
+
+<div class="hero">
+  <h1>أحدث تشكيلة ملابس حريمي ورجالي وأطفال ✨</h1>
+  <p>خامات مستوردة ومصرية فاخرة تناسب كل العائلة بأفضل الأسعار</p>
+  <span class="tag">🚚 شحن سريع + معاينة قبل الاستلام</span>
+  <span class="tag">💳 كاش / فودافون كاش / إنستاباي</span>
+</div>
+
+<div class="box">
+  <input type="text" id="srch" class="search" placeholder="ابحثي عن: فستان، طقم رجالي، طقم أطفال، كوتشي، شنطة..." onkeyup="showItems()">
+  <div class="cats">
+    <button class="cat active" onclick="changeCat('الكل', this)">الكل</button>
+    <button class="cat" onclick="changeCat('ملابس حريمي', this)">👗 ملابس حريمي</button>
+    <button class="cat" onclick="changeCat('ملابس رجالي', this)">👔 ملابس رجالي</button>
+    <button class="cat" onclick="changeCat('ملابس أطفال', this)">🧸 ملابس أطفال</button>
+    <button class="cat" onclick="changeCat('أحذية وشنط', this)">👟 أحذية وشنط</button>
+  </div>
+</div>
+
+<div class="grid" id="grid"></div>
+
+<!-- نافذة السلة -->
+<div class="modal" id="cartMod">
+  <div class="modal-in">
+    <div style="display:flex; justify-content:space-between; align-items:center;">
+      <b>🛒 سلة المشتريات</b>
+      <button onclick="closeMod('cartMod')" style="border:none; background:none; font-size:18px; cursor:pointer;">✕</button>
+    </div>
+    <hr>
+    <div id="cartList"></div>
+    <label>الاسم بالكامل:</label><input type="text" id="uName" class="inp" placeholder="اكتب الاسم ثلاثي">
+    <label>رقم الهاتف (واتساب):</label><input type="tel" id="uPhone" class="inp" placeholder="01xxxxxxxxx">
+    <label>المحافظة / مصاريف الشحن:</label>
+    <select id="uShip" class="inp" onchange="calcCart()">
+      <option value="50">القاهرة والجيزة (50 ج.م)</option>
+      <option value="65">الإسكندرية والدلتا (65 ج.م)</option>
+      <option value="75">الصعيد ومدن القناة (75 ج.م)</option>
+    </select>
+    <label>العنوان بالتفصيل:</label><input type="text" id="uAddr" class="inp" placeholder="المدينة - الشارع - رقم العمارة">
+    <label>طريقة الدفع:</label>
+    <select id="uPay" class="inp" onchange="showPayInfo()">
+      <option value="كاش عند الاستلام">💵 كاش عند الاستلام</option>
+      <option value="فودافون كاش">📱 فودافون كاش</option>
+      <option value="إنستاباي">🏦 إنستاباي</option>
+    </select>
+    <div id="payBox" class="pay"></div>
+    <div style="font-weight:bold; font-size:16px; margin:10px 0; color:#831843;">الإجمالي شامل الشحن: <span id="tot">0</span> ج.م</div>
+    <button class="btn" style="width:100%; background:#16a34a; padding:12px;" onclick="orderWA()">💬 تأكيد الطلب عبر واتساب</button>
+  </div>
+</div>
+
+<!-- نافذة الإدارة -->
+<div class="modal" id="admMod">
+  <div class="modal-in">
+    <div style="display:flex; justify-content:space-between; align-items:center;">
+      <b>⚙️ إضافة ملابس من المعرض</b>
+      <button onclick="closeMod('admMod')" style="border:none; background:none; font-size:18px; cursor:pointer;">✕</button>
+    </div>
+    <hr>
+    <label>اسم الموديل:</label>
+    <input type="text" id="mName" class="inp" placeholder="مثال: طقم أطفال صيفي قطن">
+    <label>الخامة والتفاصيل:</label>
+    <input type="text" id="mDesc" class="inp" placeholder="قطن 100% ناعم - ألوان ثابتة">
+    <label>القسم:</label>
+    <select id="mCat" class="inp">
+      <option value="ملابس حريمي">ملابس حريمي</option>
+      <option value="ملابس رجالي">ملابس رجالي</option>
+      <option value="ملابس أطفال">ملابس أطفال</option>
+      <option value="أحذية وشنط">أحذية وشنط</option>
+    </select>
+    <label>السعر (ج.م):</label>
+    <input type="number" id="mPrice" class="inp" placeholder="380">
+    <label>اختاري الصورة من المعرض 📱:</label>
+    <input type="file" id="mFile" class="inp" accept="image/*" onchange="loadImg(this)">
+    <img id="mPrev" style="width:100%; max-height:130px; object-fit:cover; display:none; margin-bottom:8px; border-radius:8px;">
+    <button class="btn" style="width:100%; padding:11px;" onclick="addNew()">+ حفظ وإضافة للمتجر</button>
+    <h4 style="margin-top:15px;">الموديلات المعروضة حاليًا:</h4>
+    <div id="admList"></div>
+  </div>
+</div>
+
+<script>
+  var WA_NUM = "201000000000";
+  var VF_NUM = "01000000000";
+  var INSTA_ID = "roro.fashion@instapay";
+  var PASS = "1234";
+
+  var startItems = [
+    {id: 1, name: "طقم كاجوال حريمي قطن", desc: "خامة قطن تركي ناعمة ومريحة للخروج اليومي", cat: "ملابس حريمي", price: 550, img: "https://unsplash.com"},
+    {id: 2, name: "فستان صيفي أنيق", desc: "قصة عصرية وخامة شيفون مبطنة عالية الجودة", cat: "ملابس حريمي", price: 680, img: "https://unsplash.com"},
+    {id: 3, name: "تيشيرت بولو رجالي قطن", desc: "قطن مصري 100% عالي الجودة مناسب للعمل والخروج", cat: "ملابس رجالي", price: 320, img: "https://unsplash.com"},
+    {id: 4, name: "قميص رجالي كاجوال سليم", desc: "خامة كتان مريحة وألوان ثابتة لا تتأثر بالغسيل", cat: "ملابس رجالي", price: 440, img: "https://unsplash.com"},
+    {id: 5, name: "طقم أطفال قطن مبهج", desc: "طقم قطعتين قطن ناعم آمن تمامًا على بشرة الأطفال", cat: "ملابس أطفال", price: 340, img: "https://unsplash.com"},
+    {id: 6, name: "فستان بناتي أطفال للعيد والمناسبات", desc: "تصميم رقيق مع بطانة قطنية مريحة للحركة", cat: "ملابس أطفال", price: 420, img: "https://unsplash.com"},
+    {id: 7, name: "كوتشي رياضي أبيض للجنسين", desc: "نعل طبي خفيف الوزن مناسب للمشي الطويل", cat: "أحذية وشنط", price: 490, img: "https://unsplash.com"},
+    {id: 8, name: "شنطة يد حريمي جلد كلاسيك", desc: "جلد مستورد متين مع حزام كتف إضافي", cat: "أحذية وشنط", price: 360, img: "https://unsplash.com"}
+  ];
+
+  var items = JSON.parse(localStorage.getItem("roro_family_v1")) || startItems;
+  var cart = new Array();
+  var curCat = "الكل";
+  var imgData = "";
+
+  function loadImg(inp) {
+    if (inp.files && inp.files.item(0)) {
+      var r = new FileReader();
+      r.onload = function(e) {
+        var im = new Image();
+        im.onload = function() {
+          var c = document.createElement("canvas");
+          var s = 450 / im.width;
+          c.width = 450;
+          c.height = im.height * s;
+          c.getContext("2d").drawImage(im, 0, 0, c.width, c.height);
+          imgData = c.toDataURL("image/jpeg", 0.7);
+          var p = document.getElementById("mPrev");
+          p.src = imgData;
+          p.style.display = "block";
+        };
+        im.src = e.target.result;
+      };
+      r.readAsDataURL(inp.files.item(0));
+    }
+  }
+
+  function changeCat(c, btn) {
+    curCat = c;
+    var all = document.querySelectorAll(".cat");
+    for (var i = 0; i < all.length; i++) { all[i].className = "cat"; }
+    btn.className = "cat active";
+    showItems();
+  }
+
+  function getSizeOptions(cat) {
+    if (cat === "ملابس أطفال") {
+      return "<option>2 - 4 سنوات</option><option>5-7 سنوات</option><option>8 - 10 سنوات</option><option>11 - 13 سنة</option>";
+    } else if (cat === "أحذية وشنط") {
+      return "<option>مقاس 37</option><option>مقاس 38</option><option>مقاس 39</option><option>مقاس 40</option><option>مقاس 41</option><option>مقاس 42</option><option>مقاس موحد (شنط)</option>";
+    }
+    return "<option>مقاس S</option><option>مقاس M</option><option>مقاس L</option><option>مقاس XL</option><option>مقاس XXL</option>";
+  }
+
+  function showItems() {
+    var q = document.getElementById("srch").value.toLowerCase();
+    var g = document.getElementById("grid");
+    var out = "";
+    for (var i = 0; i < items.length; i++) {
+      var p = items[i];
+      if ((curCat === "الكل" || p.cat === curCat) && p.name.toLowerCase().indexOf(q) > -1) {
+        out += "<div class='card'>" +
+          "<img src='" + p.img + "'>" +
+          "<div class='card-body'>" +
+          "<span class='tag'>" + p.cat + "</span>" +
+          "<div class='title'>" + p.name + "</div>" +
+          "<div class='desc'>" + p.desc + "</div>" +
+          "<select class='sel' id='sz_" + p.id + "'>" + getSizeOptions(p.cat) + "</select>" +
+          "<div class='row'>" +
+          "<span class='price'>" + p.price + " ج.م</span>" +
+          "<button class='btn' onclick='toCart(" + p.id + ")'>+ أضف للسلة</button>" +
+          "</div></div></div>";
+      }
+    }
+    g.innerHTML = out;
+  }
+
+  function toCart(id) {
+    for (var i = 0; i < items.length; i++) {
+      if (items[i].id === id) {
+        var sz = document.getElementById("sz_" + id).value;
+        cart.push({name: items[i].name + " (" + sz + ")", price: items[i].price});
+        document.getElementById("cnt").innerText = cart.length;
+        alert("تمت إضافة القطعة إلى السلة!");
+        break;
+      }
+    }
+  }
+
+  function openCart() {
+    calcCart();
+    showPayInfo();
+    document.getElementById("cartMod").style.display = "flex";
+  }
+
+  function calcCart() {
+    var box = document.getElementById("cartList");
+    var h = "";
+    var sum = 0;
+    if (cart.length === 0) { h = "السلة فارغة حاليًا."; }
+    for (var i = 0; i < cart.length; i++) {
+      sum += cart[i].price;
+      h += "<div style='display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid #eee;'>" +
+        "<span>" + cart[i].name + " (" + cart[i].price + " ج.م)</span>" +
+        "<button onclick='remCart(" + i + ")' style='color:red;border:none;background:none;font-weight:bold;'>✕</button></div>";
+    }
+    box.innerHTML = h;
+    var sh = Number(document.getElementById("uShip").value);
+    document.getElementById("tot").innerText = cart.length > 0 ? (sum + sh) : 0;
+  }
+
+  function remCart(i) {
+    cart.splice(i, 1);
+    document.getElementById("cnt").innerText = cart.length;
+    calcCart();
+  }
+
+  function showPayInfo() {
+    var v = document.getElementById("uPay").value;
+    var b = document.getElementById("payBox");
+    if (v === "فودافون كاش") { b.style.display = "block"; b.innerText = "📱 رقم التحويل فودافون كاش: " + VF_NUM; }
+    else if (v === "إنستاباي") { b.style.display = "block"; b.innerText = "🏦 عنوان إنستاباي: " + INSTA_ID; }
+    else { b.style.display = "none"; }
+  }
+
+  function orderWA() {
+    if (cart.length === 0) { alert("السلة فارغة!"); return; }
+    var n = document.getElementById("uName").value;
+    var ph = document.getElementById("uPhone").value;
+    var ad = document.getElementById("uAddr").value;
+    if (!n || !ph || !ad) { alert("يرجى كتابة الاسم ورقم الهاتف والعنوان"); return; }
+    var pay = document.getElementById("uPay").value;
+    var tot = document.getElementById("tot").innerText;
+    var txt = "";
+    for (var i = 0; i < cart.length; i++) { txt += "- " + cart[i].name + " (" + cart[i].price + " ج.م)%0A"; }
+    var url = "https://wa.me" + WA_NUM + "?text=طلب جديد من متجر الملابس 🛍️%0Aالاسم: " + n + "%0Aالهاتف: " + ph + "%0Aالعنوان: " + ad + "%0Aطريقة الدفع: " + pay + "%0Aالقطع:%0A" + txt + "الإجمالي شامل الشحن: " + tot + " ج.م";
+    window.open(url, "_blank");
+  }
+
+  function openAdmin() {
+    var p = prompt("أدخلي الرقم السري للإدارة:");
+    if (p !== PASS) { alert("الرقم السري غير صحيح"); return; }
+    drawAdm();
+    document.getElementById("admMod").style.display = "flex";
+  }
+
+  function drawAdm() {
+    var h = "";
+    for (var i = 0; i < items.length; i++) {
+      h += "<div style='display:flex;justify-content:space-between;padding:6px;background:#f8fafc;margin-top:5px;border:1px solid #eee;'>" +
+        "<span>" + items[i].name + " (" + items[i].price + " ج.م)</span>" +
+        "<button onclick='delItem(" + i + ")' style='background:red;color:#fff;border:none;border-radius:4px;padding:2px 8px;'>حذف</button></div>";
+    }
+    document.getElementById("admList").innerHTML = h;
+  }
+
+  function addNew() {
+    var n = document.getElementById("mName").value;
+    var d = document.getElementById("mDesc").value;
+    var c = document.getElementById("mCat").value;
+    var pr = Number(document.getElementById("mPrice").value);
+    if (!n || !pr) { alert("اكتبي اسم الموديل والسعر"); return; }
+    items.push({id: Date.now(), name: n, desc: d, cat: c, price: pr, img: imgData || "https://unsplash.com"});
+    localStorage.setItem("roro_family_v1", JSON.stringify(items));
+    showItems();
+    drawAdm();
+    document.getElementById("mName").value = "";
+    document.getElementById("mDesc").value = "";
+    document.getElementById("mPrice").value = "";
+    document.getElementById("mFile").value = "";
+    document.getElementById("mPrev").style.display = "none";
+    imgData = "";
+    alert("تمت إضافة الموديل للمتجر بنجاح!");
+  }
+
+  function delItem(i) {
+    items.splice(i, 1);
+    localStorage.setItem("roro_family_v1", JSON.stringify(items));
+    showItems();
+    drawAdm();
+  }
+
+  function closeMod(id) { document.getElementById(id).style.display = "none"; }
+
+  showItems();
+</script>
+</body>
+</html>
