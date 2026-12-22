@@ -1,135 +1,187 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Roro Restaurant & Cafe</title>
-  <style>
-    :root { --primary: #78350f; --accent: #d97706; --success: #16a34a; --blue: #2563eb; --bg: #fffbeb; }
-    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; margin: 0; padding: 0; }
-    body { background: var(--bg); color: #1c1917; padding-bottom: 50px; }
-    header { background: linear-gradient(135deg, #451a03, var(--primary)); color: #fff; padding: 15px 20px; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 100; }
-    .logo { font-size: 1.15rem; font-weight: 800; }
-    .header-actions { display: flex; gap: 10px; }
-    .icon-btn { background: rgba(255,255,255,0.2); border: none; color: #fff; width: 42px; height: 42px; border-radius: 12px; font-size: 1.2rem; cursor: pointer; position: relative; }
-    .badge { position: absolute; top: -5px; right: -5px; background: #f59e0b; color: #000; font-size: 0.75rem; font-weight: 800; width: 20px; height: 20px; border-radius: 50%; display: flex; align-items: center; justify-content: center; }
-    .hero { text-align: center; padding: 25px 15px; background: #fff; border-bottom: 1px solid #fde68a; }
-    .hero h1 { font-size: 1.45rem; color: var(--primary); margin-bottom: 6px; }
-    .info-badge { display: inline-block; background: #fef3c7; color: var(--primary); padding: 4px 12px; border-radius: 20px; font-size: 0.8rem; font-weight: 700; margin: 4px; }
-    .controls { max-width: 1000px; margin: 15px auto; padding: 0 15px; }
-    .search-box { width: 100%; padding: 12px; border: 2px solid #fde68a; border-radius: 12px; margin-bottom: 12px; }
-    .categories { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 8px; }
-    .cat-btn { padding: 8px 16px; border-radius: 20px; border: 1px solid #fcd34d; background: #fff; color: var(--primary); font-weight: 700; white-space: nowrap; cursor: pointer; }
-    .cat-btn.active { background: var(--primary); color: #fff; }
-    .grid { max-width: 1000px; margin: 15px auto; padding: 0 15px; display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 16px; }
-    .card { background: #fff; border-radius: 16px; overflow: hidden; border: 1px solid #fef3c7; box-shadow: 0 4px 10px rgba(0,0,0,0.05); }
-    .card img { width: 100%; height: 170px; object-fit: cover; background: #fef3c7; }
-    .card-body { padding: 14px; }
-    .card-cat { font-size: 0.75rem; color: var(--primary); background: #fef3c7; padding: 2px 10px; border-radius: 12px; font-weight: 700; }
-    .card-title { font-size: 1.05rem; font-weight: 800; margin: 6px 0; }
-    .card-desc { font-size: 0.82rem; color: #78716c; margin-bottom: 10px; }
-    .size-select { width: 100%; padding: 7px; border-radius: 8px; border: 1px solid #fcd34d; background: #fffbeb; margin-bottom: 10px; }
-    .price-row { display: flex; justify-content: space-between; align-items: center; }
-    .price { font-size: 1.15rem; font-weight: 800; color: var(--success); }
-    .add-btn { padding: 8px 16px; background: var(--primary); color: #fff; border: none; border-radius: 8px; font-weight: 700; cursor: pointer; }
-    .modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.65); z-index: 200; align-items: center; justify-content: center; padding: 15px; }
-    .modal.open { display: flex; }
-    .modal-content { background: #fff; width: 100%; max-width: 480px; border-radius: 16px; padding: 18px; max-height: 88vh; overflow-y: auto; }
-    .modal-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #eee; padding-bottom: 8px; margin-bottom: 12px; }
-    .form-group { margin-bottom: 10px; }
-    .form-group label { display: block; font-size: 0.85rem; font-weight: 700; margin-bottom: 4px; }
-    .form-group input, .form-group select { width: 100%; padding: 9px; border: 1px solid #cbd5e1; border-radius: 8px; }
-    .payment-box { background: #eff6ff; border: 1px dashed #2563eb; padding: 10px; border-radius: 8px; margin-bottom: 10px; font-size: 0.85rem; color: #1e3a8a; display: none; font-weight: 700; }
-    .direct-btn { width: 100%; padding: 11px; background: var(--blue); color: #fff; border: none; border-radius: 10px; font-weight: 700; margin-top: 8px; cursor: pointer; }
-    .whatsapp-btn { width: 100%; padding: 11px; background: var(--success); color: #fff; border: none; border-radius: 10px; font-weight: 700; margin-top: 8px; cursor: pointer; }
-    .tabs { display: flex; gap: 8px; margin-bottom: 12px; }
-    .tab-btn { flex: 1; padding: 8px; border: 1px solid #cbd5e1; background: #f8fafc; border-radius: 8px; font-weight: 700; cursor: pointer; }
-    .tab-btn.active { background: var(--primary); color: #fff; }
-    .order-card, .admin-item { background: #f8fafc; border: 1px solid #e2e8f0; padding: 10px; border-radius: 8px; margin-top: 8px; font-size: 0.85rem; }
-    .del-btn { background: #ef4444; color: #fff; border: none; padding: 4px 8px; border-radius: 6px; cursor: pointer; }
-    #imgPreview { width: 100%; max-height: 140px; object-fit: cover; border-radius: 8px; margin-top: 6px; display: none; }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Roro Restaurant & Cafe</title>
+<style>
+  body { font-family: Tahoma, Arial, sans-serif; background: #fffbeb; margin: 0; padding-bottom: 50px; color: #1c1917; }
+  header { background: #78350f; color: #fff; padding: 15px 20px; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 10; }
+  .btn-icon { background: rgba(255,255,255,0.2); border: none; color: #fff; padding: 8px 12px; border-radius: 10px; font-size: 18px; cursor: pointer; margin-left: 5px; }
+  .hero { background: #fff; text-align: center; padding: 20px; border-bottom: 1px solid #fde68a; }
+  .hero h1 { color: #78350f; margin: 0 0 10px; font-size: 22px; }
+  .badge-info { display: inline-block; background: #fef3c7; color: #78350f; padding: 4px 12px; border-radius: 15px; font-size: 13px; font-weight: bold; margin: 3px; }
+  .controls { padding: 15px; max-width: 900px; margin: auto; }
+  .search { width: 100%; padding: 12px; border: 2px solid #fde68a; border-radius: 10px; box-sizing: border-box; margin-bottom: 10px; font-size: 15px; }
+  .cats { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 5px; }
+  .cat { padding: 8px 15px; border-radius: 20px; border: 1px solid #fcd34d; background: #fff; color: #78350f; font-weight: bold; cursor: pointer; white-space: nowrap; }
+  .cat.active { background: #78350f; color: #fff; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 15px; padding: 0 15px; max-width: 900px; margin: auto; }
+  .card { background: #fff; border-radius: 15px; overflow: hidden; border: 1px solid #fef3c7; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
+  .card img { width: 100%; height: 170px; object-fit: cover; background: #fef3c7; display: block; }
+  .card-body { padding: 15px; }
+  .card-title { font-size: 17px; font-weight: bold; margin: 8px 0 5px; }
+  .card-desc { font-size: 13px; color: #78716c; margin-bottom: 10px; }
+  .price-row { display: flex; justify-content: space-between; align-items: center; margin-top: 10px; }
+  .price { font-size: 18px; font-weight: bold; color: #16a34a; }
+  .btn { background: #78350f; color: #fff; border: none; padding: 8px 16px; border-radius: 8px; font-weight: bold; cursor: pointer; }
+  .modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); z-index: 99; justify-content: center; align-items: center; padding: 15px; box-sizing: border-box; }
+  .modal-box { background: #fff; width: 100%; max-width: 450px; border-radius: 15px; padding: 20px; max-height: 85vh; overflow-y: auto; }
+  .inp { width: 100%; padding: 9px; border: 1px solid #ccc; border-radius: 8px; margin: 5px 0 12px; box-sizing: border-box; }
+  .pay-box { background: #eff6ff; border: 1px dashed #2563eb; padding: 10px; border-radius: 8px; color: #1e3a8a; font-size: 13px; font-weight: bold; display: none; margin-bottom: 10px; }
+</style>
 </head>
 <body>
 
 <header>
-  <div class="logo">🍽️ Roro Restaurant & Cafe</div>
-  <div class="header-actions">
-    <button class="icon-btn" onclick="openAdmin()">🖥️<span class="badge" id="pendingBadge" style="background:#ef4444;color:#fff;">0</span></button>
-    <button class="icon-btn" onclick="openCart()">🛎️<span class="badge" id="cartCount">0</span></button>
+  <div style="font-weight:bold; font-size:18px;">🍽️ Roro Restaurant & Cafe</div>
+  <div>
+    <button class="btn-icon" onclick="openAdmin()">🖥️ <span id="ordCount">0</span></button>
+    <button class="btn-icon" onclick="openCart()">🛎️ <span id="cartCount">0</span></button>
   </div>
 </header>
 
-<section class="hero">
+<div class="hero">
   <h1>أهلاً بك في Roro Restaurant & Cafe ✨</h1>
-  <div>
-    <span class="info-badge">📶 Wi-Fi: Roro_Guest | Pass: 20262026</span>
-    <span class="info-badge">💳 كاش / فودافون كاش / إنستاباي</span>
-  </div>
-</section>
+  <span class="badge-info">📶 Wi-Fi: Roro_Guest | Pass: 20262026</span>
+  <span class="badge-info">💳 كاش / فودافون كاش / إنستاباي</span>
+</div>
 
 <div class="controls">
-  <input type="text" id="searchInput" class="search-box" placeholder="ابحث عن وجبة أو مشروب..." oninput="renderMenu()">
-  <div class="categories">
-    <button class="cat-btn active" onclick="filterCat('الكل', this)">الكل</button>
-    <button class="cat-btn" onclick="filterCat('مشويات ووجبات', this)">مشويات ووجبات</button>
-    <button class="cat-btn" onclick="filterCat('بيتزا وكريب', this)">بيتزا وكريب</button>
-    <button class="cat-btn" onclick="filterCat('قهوة ومشروبات', this)">قهوة ومشروبات</button>
-    <button class="cat-btn" onclick="filterCat('حلويات ووافل', this)">حلويات ووافل</button>
+  <input type="text" id="q" class="search" placeholder="ابحث عن وجبة أو مشروب..." oninput="drawMenu()">
+  <div class="cats">
+    <button class="cat active" onclick="setCat('الكل', this)">الكل</button>
+    <button class="cat" onclick="setCat('مشويات ووجبات', this)">مشويات ووجبات</button>
+    <button class="cat" onclick="setCat('بيتزا وكريب', this)">بيتزا وكريب</button>
+    <button class="cat" onclick="setCat('قهوة ومشروبات', this)">قهوة ومشروبات</button>
+    <button class="cat" onclick="setCat('حلويات ووافل', this)">حلويات ووافل</button>
   </div>
 </div>
 
-<div class="grid" id="menuGrid"></div>
+<div class="grid" id="grid"></div>
 
-<div class="modal" id="cartModal"><div class="modal-content">
-  <div class="modal-header"><h3>🛎️ طلباتك</h3><button onclick="closeModal('cartModal')" style="border:none;background:none;font-size:1.3rem;">✕</button></div>
-  <div id="cartItems"></div>
-  <div class="form-group" style="margin-top:10px;"><label>طريقة الطلب</label>
-    <select id="orderType" onchange="toggleOrder()"><option value="table">داخل المطعم (طاولة)</option><option value="delivery">دليفري (+25 ج.م)</option></select>
-  </div>
-  <div class="form-group" id="tableBox"><label>رقم الطاولة *</label><input type="number" id="tableNum" placeholder="5"></div>
-  <div id="delivBox" style="display:none;">
-    <div class="form-group"><label>الاسم *</label><input type="text" id="cName"></div>
-    <div class="form-group"><label>الهاتف *</label><input type="tel" id="cPhone"></div>
-    <div class="form-group"><label>العنوان *</label><input type="text" id="cAddr"></div>
-  </div>
-  <div class="form-group"><label>طريقة الدفع</label>
-    <select id="payMethod" onchange="showPay()"><option value="كاش">💵 كاش</option><option value="فودافون كاش">📱 فودافون كاش</option><option value="إنستاباي">🏦 إنستاباي</option></select>
-  </div>
-  <div class="payment-box" id="payBox"></div>
-  <div style="font-weight:800; margin:10px 0;">الإجمالي: <span id="grandTotal">0</span> ج.م</div>
-  <button class="direct-btn" onclick="sendCashier()">🔔 إرسال مباشر للكاشير</button>
-  <button class="whatsapp-btn" onclick="sendWA()">💬 إرسال عبر واتساب</button>
-</div></div>
-
-<div class="modal" id="adminModal"><div class="modal-content">
-  <div class="modal-header"><h3>🖥️ الكاشير والإدارة</h3><button onclick="closeModal('adminModal')" style="border:none;background:none;font-size:1.3rem;">✕</button></div>
-  <div class="tabs">
-    <button class="tab-btn active" id="tMenuBtn" onclick="setTab('menu')">🍔 إضافة للمنيو</button>
-    <button class="tab-btn" id="tOrdBtn" onclick="setTab('ord')">🛎️ طلبات الكاشير</button>
-  </div>
-  <div id="menuTab">
-    <div class="form-group"><label>اسم الصنف *</label><input type="text" id="pName"></div>
-    <div class="form-group"><label>الوصف</label><input type="text" id="pDesc"></div>
-    <div class="form-group"><label>القسم</label>
-      <select id="pCat"><option value="مشويات ووجبات">مشويات ووجبات</option><option value="بيتزا وكريب">بيتزا وكريب</option><option value="قهوة ومشروبات">قهوة ومشروبات</option><option value="حلويات ووافل">حلويات ووافل</option></select>
+<!-- نافذة السلة -->
+<div class="modal" id="cartMod">
+  <div class="modal-box">
+    <div style="display:flex; justify-content:space-between; align-items:center;">
+      <h3 style="margin:0;">🛎️ طلباتك</h3>
+      <button onclick="hideMod('cartMod')" style="border:none; background:none; font-size:20px; cursor:pointer;">✕</button>
     </div>
-    <div class="form-group"><label>السعر *</label><input type="number" id="pPrice"></div>
-    <div class="form-group"><label>صورة من المعرض 📱</label><input type="file" id="pFile" accept="image/*" onchange="upImg(event)"><img id="imgPreview"></div>
-    <button class="add-btn" style="width:100%;" onclick="addProd()">+ إضافة للمنيو</button>
-    <div id="adminList"></div>
+    <hr>
+    <div id="cartList"></div>
+    <label>طريقة الطلب:</label>
+    <select id="ordType" class="inp" onchange="toggleType()">
+      <option value="table">داخل المطعم (طاولة)</option>
+      <option value="delivery">دليفري (+25 ج.م)</option>
+    </select>
+    <div id="tableDiv">
+      <label>رقم الطاولة:</label>
+      <input type="number" id="tNum" class="inp" placeholder="5">
+    </div>
+    <div id="delivDiv" style="display:none;">
+      <label>الاسم:</label><input type="text" id="cName" class="inp">
+      <label>الهاتف:</label><input type="tel" id="cPhone" class="inp">
+      <label>العنوان:</label><input type="text" id="cAddr" class="inp">
+    </div>
+    <label>طريقة الدفع:</label>
+    <select id="payType" class="inp" onchange="togglePay()">
+      <option value="كاش">💵 كاش</option>
+      <option value="فودافون كاش">📱 فودافون كاش</option>
+      <option value="إنستاباي">🏦 إنستاباي</option>
+    </select>
+    <div id="payInfo" class="pay-box"></div>
+    <div style="font-weight:bold; font-size:17px; margin:10px 0;">الإجمالي: <span id="totPrice">0</span> ج.م</div>
+    <button class="btn" style="width:100%; background:#2563eb; padding:12px; margin-bottom:8px;" onclick="sendCashier()">🔔 إرسال مباشر للكاشير</button>
+    <button class="btn" style="width:100%; background:#16a34a; padding:12px;" onclick="sendWA()">💬 إرسال عبر واتساب</button>
   </div>
-  <div id="ordTab" style="display:none;"><div id="ordersList"></div></div>
-</div></div>
+</div>
+
+<!-- نافذة الإدارة -->
+<div class="modal" id="adminMod">
+  <div class="modal-box">
+    <div style="display:flex; justify-content:space-between; align-items:center;">
+      <h3 style="margin:0;">🖥️ الكاشير وإضافة المنيو</h3>
+      <button onclick="hideMod('adminMod')" style="border:none; background:none; font-size:20px; cursor:pointer;">✕</button>
+    </div>
+    <hr>
+    <div style="display:flex; gap:5px; margin-bottom:15px;">
+      <button class="btn" style="flex:1;" onclick="showTab('add')">➕ إضافة صنف</button>
+      <button class="btn" style="flex:1; background:#451a03;" onclick="showTab('ords')">🛎️ الطلبات (<span id="ordCount2">0</span>)</button>
+    </div>
+
+    <div id="tabAdd">
+      <label>اسم الوجبة أو المشروب:</label>
+      <input type="text" id="pName" class="inp" placeholder="مثال: بيتزا مارجريتا">
+      <label>الوصف:</label>
+      <input type="text" id="pDesc" class="inp" placeholder="مكونات الوجبة">
+      <label>القسم:</label>
+      <select id="pCat" class="inp">
+        <option value="مشويات ووجبات">مشويات ووجبات</option>
+        <option value="بيتزا وكريب">بيتزا وكريب</option>
+        <option value="قهوة ومشروبات">قهوة ومشروبات</option>
+        <option value="حلويات ووافل">حلويات ووافل</option>
+      </select>
+      <label>السعر (ج.م):</label>
+      <input type="number" id="pPrice" class="inp" placeholder="120">
+      <label>صورة من المعرض 📱:</label>
+      <input type="file" id="pImg" class="inp" accept="image/*" onchange="readImg(this)">
+      <img id="preview" style="width:100%; max-height:140px; object-fit:cover; display:none; border-radius:8px; margin-bottom:10px;">
+      <button class="btn" style="width:100%; padding:12px;" onclick="saveNewItem()">حفظ وإضافة للمنيو</button>
+      <h4 style="margin-top:15px;">الأصناف الحالية:</h4>
+      <div id="adminItems"></div>
+    </div>
+
+    <div id="tabOrds" style="display:none;">
+      <div id="ordersBox"></div>
+    </div>
+  </div>
+</div>
 
 <script>
-  const WA_NUM = "201000000000";
-  const VF_NUM = "01000000000";
-  const INSTA = "roro.cafe@instapay";
-  const PASS = "1234";
+  var WA = "201000000000";
+  var VF = "01000000000";
+  var INSTA = "roro.cafe@instapay";
+  var PASS = "1234";
 
-  const defMenu = [
-    {id:1, name:"ميكس جريل مشويات", desc:"كباب وكفتة وشيش طاووق مع أرز وسلطات", cat:"مشويات ووجبات", price:260, img:"https://unsplash.com"},
+  var baseMenu = [
+    {id: 1, name: "ميكس جريل مشويات", desc: "كباب وكفتة وشيش طاووق مع أرز وسلطات", cat: "مشويات ووجبات", price: 260, img: "https://unsplash.com"},
+    {id: 2, name: "بيف برجر دبل", desc: "قطعتين لحم مشوي مع جبنة شيدر وبطاطس", cat: "مشويات ووجبات", price: 165, img: "https://unsplash.com"},
+    {id: 3, name: "بيتزا سوبريم إيطالي", desc: "عجينة هشة مع لحوم وخضروات وموتزاريلا", cat: "بيتزا وكريب", price: 155, img: "https://unsplash.com"},
+    {id: 4, name: "سبانش لاتيه مثلج", desc: "إسبريسو فاخر مع حليب مكثف وثلج", cat: "قهوة ومشروبات", price: 75, img: "https://unsplash.com"},
+    {id: 5, name: "وافل نوتيلا وفواكه", desc: "وافل مقرمش بالنوتيلا والفراولة والموز", cat: "حلويات ووافل", price: 95, img: "https://unsplash.com"}
+  ];
+
+  var menu = JSON.parse(localStorage.getItem("roro_m_final")) || baseMenu;
+  var orders = JSON.parse(localStorage.getItem("roro_o_final")) || new Array();
+  var cart = new Array();
+  var activeCat = "الكل";
+  var tempImg = "";
+
+  function readImg(input) {
+    if (input.files && input.files.item(0)) {
+      var reader = new FileReader();
+      reader.onload = function(e) {
+        var img = new Image();
+        img.onload = function() {
+          var canvas = document.createElement("canvas");
+          var scale = 450 / img.width;
+          canvas.width = 450;
+          canvas.height = img.height * scale;
+          canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
+          tempImg = canvas.toDataURL("image/jpeg", 0.7);
+          var prev = document.getElementById("preview");
+          prev.src = tempImg;
+          prev.style.display = "block";
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(input.files.item(0));
+    }
+  }
+
+  function setCat(c, btn) {
+    activeCat = c;
+
 
 
 
