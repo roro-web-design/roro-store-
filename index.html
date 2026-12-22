@@ -3,232 +3,52 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Roro Restaurant & Cafe | نظام المنيو والكاشير الذكي</title>
+  <title>Roro Restaurant & Cafe</title>
   <link href="https://googleapis.com" rel="stylesheet">
   <style>
-    :root {
-      --primary: #78350f;
-      --primary-light: #92400e;
-      --accent: #d97706;
-      --success: #16a34a;
-      --blue: #2563eb;
-      --bg: #fffbeb;
-      --card: #ffffff;
-      --text: #1c1917;
-      --muted: #78716c;
-    }
+    :root { --primary: #78350f; --accent: #d97706; --success: #16a34a; --blue: #2563eb; --bg: #fffbeb; }
     * { box-sizing: border-box; font-family: 'Cairo', sans-serif; margin: 0; padding: 0; }
-    body { background: var(--bg); color: var(--text); padding-bottom: 60px; }
-
-    header {
-      background: linear-gradient(135deg, #451a03, var(--primary));
-      color: #fff;
-      padding: 15px 20px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
-    }
-    .logo { font-size: 1.15rem; font-weight: 800; display: flex; align-items: center; gap: 8px; }
+    body { background: var(--bg); color: #1c1917; padding-bottom: 50px; }
+    header { background: linear-gradient(135deg, #451a03, var(--primary)); color: #fff; padding: 15px 20px; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 100; }
+    .logo { font-size: 1.15rem; font-weight: 800; }
     .header-actions { display: flex; gap: 10px; }
-    .icon-btn {
-      background: rgba(255,255,255,0.15);
-      border: none;
-      color: #fff;
-      width: 44px;
-      height: 44px;
-      border-radius: 12px;
-      font-size: 1.2rem;
-      cursor: pointer;
-      position: relative;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-    .badge {
-      position: absolute;
-      top: -5px;
-      right: -5px;
-      background: #f59e0b;
-      color: #000;
-      font-size: 0.75rem;
-      font-weight: 800;
-      width: 20px;
-      height: 20px;
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .hero {
-      text-align: center;
-      padding: 30px 20px 20px;
-      background: #fff;
-      border-bottom: 1px solid #fde68a;
-    }
-    .hero h1 { font-size: 1.5rem; color: var(--primary); margin-bottom: 6px; font-weight: 800; }
-    .hero p { color: var(--muted); font-size: 0.95rem; max-width: 520px; margin: 0 auto 12px; }
-    .info-badges { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; }
-    .info-badge {
-      background: #fef3c7;
-      color: var(--primary);
-      padding: 4px 12px;
-      border-radius: 20px;
-      font-size: 0.8rem;
-      font-weight: 700;
-    }
-
-    .controls { max-width: 1050px; margin: 20px auto; padding: 0 15px; }
-    .search-box {
-      width: 100%;
-      padding: 12px 18px;
-      border: 2px solid #fde68a;
-      border-radius: 14px;
-      font-size: 1rem;
-      margin-bottom: 15px;
-      outline: none;
-      background: #fff;
-    }
+    .icon-btn { background: rgba(255,255,255,0.2); border: none; color: #fff; width: 42px; height: 42px; border-radius: 12px; font-size: 1.2rem; cursor: pointer; position: relative; }
+    .badge { position: absolute; top: -5px; right: -5px; background: #f59e0b; color: #000; font-size: 0.75rem; font-weight: 800; width: 20px; height: 20px; border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+    .hero { text-align: center; padding: 25px 15px; background: #fff; border-bottom: 1px solid #fde68a; }
+    .hero h1 { font-size: 1.45rem; color: var(--primary); margin-bottom: 6px; }
+    .info-badge { display: inline-block; background: #fef3c7; color: var(--primary); padding: 4px 12px; border-radius: 20px; font-size: 0.8rem; font-weight: 700; margin: 4px; }
+    .controls { max-width: 1000px; margin: 15px auto; padding: 0 15px; }
+    .search-box { width: 100%; padding: 12px; border: 2px solid #fde68a; border-radius: 12px; margin-bottom: 12px; }
     .categories { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 8px; }
-    .cat-btn {
-      padding: 8px 18px;
-      border-radius: 25px;
-      border: 1px solid #fcd34d;
-      background: #fff;
-      color: var(--primary);
-      font-weight: 700;
-      cursor: pointer;
-      white-space: nowrap;
-    }
-    .cat-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
-
-    .grid {
-      max-width: 1050px;
-      margin: 15px auto 40px;
-      padding: 0 15px;
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-      gap: 18px;
-    }
-    .card {
-      background: var(--card);
-      border-radius: 18px;
-      overflow: hidden;
-      box-shadow: 0 4px 15px rgba(120, 53, 15, 0.06);
-      border: 1px solid #fef3c7;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-    .card img { width: 100%; height: 185px; object-fit: cover; background: #fef3c7; }
-    .card-body { padding: 15px; }
-    .card-cat { font-size: 0.75rem; color: var(--primary); font-weight: 700; background: #fef3c7; padding: 3px 10px; border-radius: 20px; display: inline-block; margin-bottom: 8px; }
-    .card-title { font-size: 1.05rem; font-weight: 800; margin-bottom: 5px; }
-    .card-desc { font-size: 0.85rem; color: var(--muted); margin-bottom: 12px; line-height: 1.4; }
-    .size-select {
-      width: 100%;
-      padding: 8px;
-      border-radius: 10px;
-      border: 1px solid #fcd34d;
-      background: #fffbeb;
-      font-weight: 600;
-      margin-bottom: 12px;
-      font-size: 0.85rem;
-    }
+    .cat-btn { padding: 8px 16px; border-radius: 20px; border: 1px solid #fcd34d; background: #fff; color: var(--primary); font-weight: 700; white-space: nowrap; }
+    .cat-btn.active { background: var(--primary); color: #fff; }
+    .grid { max-width: 1000px; margin: 15px auto; padding: 0 15px; display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 16px; }
+    .card { background: #fff; border-radius: 16px; overflow: hidden; border: 1px solid #fef3c7; box-shadow: 0 4px 10px rgba(0,0,0,0.05); }
+    .card img { width: 100%; height: 170px; object-fit: cover; }
+    .card-body { padding: 14px; }
+    .card-cat { font-size: 0.75rem; color: var(--primary); background: #fef3c7; padding: 2px 10px; border-radius: 12px; font-weight: 700; }
+    .card-title { font-size: 1.05rem; font-weight: 800; margin: 6px 0; }
+    .card-desc { font-size: 0.82rem; color: #78716c; margin-bottom: 10px; }
+    .size-select { width: 100%; padding: 7px; border-radius: 8px; border: 1px solid #fcd34d; background: #fffbeb; margin-bottom: 10px; }
     .price-row { display: flex; justify-content: space-between; align-items: center; }
-    .price { font-size: 1.2rem; font-weight: 800; color: var(--success); }
-    .add-btn {
-      padding: 9px 18px;
-      background: var(--primary);
-      color: #fff;
-      border: none;
-      border-radius: 10px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    footer {
-      background: #451a03;
-      color: #fef3c7;
-      text-align: center;
-      padding: 25px 15px;
-      font-size: 0.9rem;
-    }
-
-    .modal {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: rgba(0,0,0,0.65);
-      z-index: 200;
-      align-items: center;
-      justify-content: center;
-      padding: 15px;
-    }
+    .price { font-size: 1.15rem; font-weight: 800; color: var(--success); }
+    .add-btn { padding: 8px 16px; background: var(--primary); color: #fff; border: none; border-radius: 8px; font-weight: 700; }
+    .modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.65); z-index: 200; align-items: center; justify-content: center; padding: 15px; }
     .modal.open { display: flex; }
-    .modal-content {
-      background: #fff;
-      width: 100%;
-      max-width: 520px;
-      border-radius: 18px;
-      padding: 20px;
-      max-height: 90vh;
-      overflow-y: auto;
-    }
-    .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; border-bottom: 1px solid #eee; padding-bottom: 10px; }
-    .close-btn { background: none; border: none; font-size: 1.4rem; cursor: pointer; color: var(--muted); }
-    .form-group { margin-bottom: 12px; }
+    .modal-content { background: #fff; width: 100%; max-width: 480px; border-radius: 16px; padding: 18px; max-height: 88vh; overflow-y: auto; }
+    .modal-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #eee; padding-bottom: 8px; margin-bottom: 12px; }
+    .form-group { margin-bottom: 10px; }
     .form-group label { display: block; font-size: 0.85rem; font-weight: 700; margin-bottom: 4px; }
-    .form-group input, .form-group select {
-      width: 100%; padding: 10px; border: 1px solid #cbd5e1; border-radius: 10px; font-size: 0.95rem;
-    }
-    .payment-box {
-      background: #eff6ff;
-      border: 1px dashed #2563eb;
-      padding: 10px 12px;
-      border-radius: 10px;
-      margin-bottom: 12px;
-      font-size: 0.85rem;
-      color: #1e3a8a;
-      display: none;
-      font-weight: 700;
-    }
-    .cart-item { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px solid #f1f5f9; font-size: 0.9rem; }
-    .direct-btn {
-      width: 100%; padding: 12px; background: var(--blue); color: #fff; border: none; border-radius: 12px;
-      font-size: 1rem; font-weight: 700; cursor: pointer; margin-top: 10px;
-    }
-    .whatsapp-btn {
-      width: 100%; padding: 12px; background: var(--success); color: #fff; border: none; border-radius: 12px;
-      font-size: 1rem; font-weight: 700; cursor: pointer; margin-top: 8px;
-    }
-
-    /* تبويبات لوحة الكاشير والإدارة */
-    .tabs { display: flex; gap: 8px; margin-bottom: 15px; }
-    .tab-btn { flex: 1; padding: 10px; border: 1px solid #cbd5e1; background: #f8fafc; border-radius: 10px; font-weight: 700; cursor: pointer; }
-    .tab-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
-    .stats-bar { display: flex; gap: 10px; margin-bottom: 15px; }
-    .stat-card { flex: 1; background: #fef3c7; padding: 12px; border-radius: 12px; text-align: center; }
-    .stat-card h4 { font-size: 0.8rem; color: var(--primary); }
-    .stat-card p { font-size: 1.2rem; font-weight: 800; color: var(--text); }
-    .order-card {
-      background: #f8fafc;
-      border: 1px solid #e2e8f0;
-      border-right: 4px solid var(--accent);
-      padding: 12px;
-      border-radius: 10px;
-      margin-bottom: 10px;
-      font-size: 0.85rem;
-    }
-    .order-card.done { border-right-color: var(--success); opacity: 0.75; }
-    .admin-item { display: flex; justify-content: space-between; align-items: center; background: #f8fafc; padding: 8px 12px; border-radius: 8px; margin-top: 8px; }
-    .del-btn { background: #ef4444; color: #fff; border: none; padding: 4px 10px; border-radius: 6px; cursor: pointer; }
-    .done-btn { background: var(--success); color: #fff; border: none; padding: 5px 12px; border-radius: 6px; cursor: pointer; font-weight: 700; }
-    #imgPreview { width: 100%; max-height: 150px; object-fit: cover; border-radius: 10px; margin-top: 8px; display: none; }
+    .form-group input, .form-group select { width: 100%; padding: 9px; border: 1px solid #cbd5e1; border-radius: 8px; }
+    .payment-box { background: #eff6ff; border: 1px dashed #2563eb; padding: 10px; border-radius: 8px; margin-bottom: 10px; font-size: 0.85rem; color: #1e3a8a; display: none; font-weight: 700; }
+    .direct-btn { width: 100%; padding: 11px; background: var(--blue); color: #fff; border: none; border-radius: 10px; font-weight: 700; margin-top: 8px; }
+    .whatsapp-btn { width: 100%; padding: 11px; background: var(--success); color: #fff; border: none; border-radius: 10px; font-weight: 700; margin-top: 8px; }
+    .tabs { display: flex; gap: 8px; margin-bottom: 12px; }
+    .tab-btn { flex: 1; padding: 8px; border: 1px solid #cbd5e1; background: #f8fafc; border-radius: 8px; font-weight: 700; }
+    .tab-btn.active { background: var(--primary); color: #fff; }
+    .order-card, .admin-item { background: #f8fafc; border: 1px solid #e2e8f0; padding: 10px; border-radius: 8px; margin-top: 8px; font-size: 0.85rem; }
+    .del-btn { background: #ef4444; color: #fff; border: none; padding: 4px 8px; border-radius: 6px; }
+    #imgPreview { width: 100%; max-height: 140px; object-fit: cover; border-radius: 8px; margin-top: 6px; display: none; }
   </style>
 </head>
 <body>
@@ -236,38 +56,77 @@
 <header>
   <div class="logo">🍽️ Roro Restaurant & Cafe</div>
   <div class="header-actions">
-    <button class="icon-btn" onclick="openAdmin()" title="شاشة الكاشير والإدارة">
-      🖥️ <span class="badge" id="pendingOrdersBadge" style="background:#ef4444; color:#fff;">0</span>
-    </button>
-    <button class="icon-btn" onclick="openCart()" title="طلباتك">
-      🛎️ <span class="badge" id="cartCount">0</span>
-    </button>
+    <button class="icon-btn" onclick="openAdmin()">🖥️<span class="badge" id="pendingBadge" style="background:#ef4444;color:#fff;">0</span></button>
+    <button class="icon-btn" onclick="openCart()">🛎️<span class="badge" id="cartCount">0</span></button>
   </div>
 </header>
 
 <section class="hero">
   <h1>أهلاً بك في Roro Restaurant & Cafe ✨</h1>
-  <p>اطلب وجبتك أو مشروبك مباشرة إلى شاشة الكاشير أو عبر واتساب</p>
-  <div class="info-badges">
+  <div>
     <span class="info-badge">📶 Wi-Fi: Roro_Guest | Pass: 20262026</span>
     <span class="info-badge">💳 كاش / فودافون كاش / إنستاباي</span>
   </div>
 </section>
 
 <div class="controls">
-  <input type="text" id="searchInput" class="search-box" placeholder="ابحث عن: مشويات، بيتزا، كريب، برجر، لاتيه، وافل..." oninput="renderMenu()">
+  <input type="text" id="searchInput" class="search-box" placeholder="ابحث عن وجبة أو مشروب..." oninput="renderMenu()">
   <div class="categories">
     <button class="cat-btn active" onclick="filterCat('الكل', this)">الكل</button>
-    <button class="cat-btn" onclick="filterCat('مشويات ووجبات رئيسية', this)">مشويات ووجبات رئيسية</button>
+    <button class="cat-btn" onclick="filterCat('مشويات ووجبات', this)">مشويات ووجبات</button>
     <button class="cat-btn" onclick="filterCat('بيتزا وكريب', this)">بيتزا وكريب</button>
-    <button class="cat-btn" onclick="filterCat('قهوة ومشروبات ساخنة', this)">قهوة ومشروبات ساخنة</button>
-    <button class="cat-btn" onclick="filterCat('عصائر ومشروبات مثلجة', this)">عصائر ومشروبات مثلجة</button>
+    <button class="cat-btn" onclick="filterCat('قهوة ومشروبات', this)">قهوة ومشروبات</button>
     <button class="cat-btn" onclick="filterCat('حلويات ووافل', this)">حلويات ووافل</button>
   </div>
 </div>
 
 <div class="grid" id="menuGrid"></div>
 
-<footer>
-  <p><strong>Roro Restaurant & Cafe</strong> — نظام المنيو والكاشير الذكي</p>
+<div class="modal" id="cartModal"><div class="modal-content">
+  <div class="modal-header"><h3>🛎️ طلباتك</h3><button onclick="closeModal('cartModal')">✕</button></div>
+  <div id="cartItems"></div>
+  <div class="form-group" style="margin-top:10px;"><label>طريقة الطلب</label>
+    <select id="orderType" onchange="toggleOrder()"><option value="table">داخل المطعم (طاولة)</option><option value="delivery">دليفري (+25 ج.م)</option></select>
+  </div>
+  <div class="form-group" id="tableBox"><label>رقم الطاولة *</label><input type="number" id="tableNum" placeholder="5"></div>
+  <div id="delivBox" style="display:none;">
+    <div class="form-group"><label>الاسم *</label><input type="text" id="cName"></div>
+    <div class="form-group"><label>الهاتف *</label><input type="tel" id="cPhone"></div>
+    <div class="form-group"><label>العنوان *</label><input type="text" id="cAddr"></div>
+  </div>
+  <div class="form-group"><label>طريقة الدفع</label>
+    <select id="payMethod" onchange="showPay()"><option value="كاش">💵 كاش</option><option value="فودافون كاش">📱 فودافون كاش</option><option value="إنستاباي">🏦 إنستاباي</option></select>
+  </div>
+  <div class="payment-box" id="payBox"></div>
+  <div style="font-weight:800; margin:10px 0;">الإجمالي: <span id="grandTotal">0</span> ج.م</div>
+  <button class="direct-btn" onclick="sendCashier()">🔔 إرسال مباشر للكاشير</button>
+  <button class="whatsapp-btn" onclick="sendWA()">💬 إرسال عبر واتساب</button>
+</div></div>
+
+<div class="modal" id="adminModal"><div class="modal-content">
+  <div class="modal-header"><h3>🖥️ الكاشير والإدارة</h3><button onclick="closeModal('adminModal')">✕</button></div>
+  <div class="tabs">
+    <button class="tab-btn active" id="tMenuBtn" onclick="setTab('menu')">🍔 إضافة للمنيو</button>
+    <button class="tab-btn" id="tOrdBtn" onclick="setTab('ord')">🛎️ طلبات الكاشير</button>
+  </div>
+  <div id="menuTab">
+    <div class="form-group"><label>اسم الصنف *</label><input type="text" id="pName"></div>
+    <div class="form-group"><label>الوصف</label><input type="text" id="pDesc"></div>
+    <div class="form-group"><label>القسم</label>
+      <select id="pCat"><option value="مشويات ووجبات">مشويات ووجبات</option><option value="بيتزا وكريب">بيتزا وكريب</option><option value="قهوة ومشروبات">قهوة ومشروبات</option><option value="حلويات ووافل">حلويات ووافل</option></select>
+    </div>
+    <div class="form-group"><label>السعر *</label><input type="number" id="pPrice"></div>
+    <div class="form-group"><label>صورة من المعرض 📱</label><input type="file" accept="image/*" onchange="upImg(event)"><img id="imgPreview"></div>
+    <button class="add-btn" style="width:100%;" onclick="addProd()">+ إضافة للمنيو</button>
+    <div id="adminList"></div>
+  </div>
+  <div id="ordTab" style="display:none;"><div id="ordersList"></div></div>
+</div></div>
+
+<script>
+  const WA_NUM = "201000000000", VF_NUM = "01000000000", INSTA = "roro.cafe@instapay", PASS = "1234";
+  const defMenu = [
+    {id:1, name:"ميكس جريل مشويات", desc:"كباب وكفتة وشيش طاووق مع أرز وسلطات", cat:"مشويات ووجبات", price:260, img:"https://unsplash.com"},
+    {id:2, name:"بيف برجر دبل", desc:"قطعتين لحم مشوي مع جبنة شيدر وبطاطس", cat:"مشويات ووجبات", price:165, img:"https://unsplash.com"},
+
 
